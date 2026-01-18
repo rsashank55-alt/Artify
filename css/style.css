@@ -1,0 +1,409 @@
+:root {
+    /* Shared Colors */
+    --primary: #FF0080;
+    --accent: #FFD500;
+    --purple: #7000FF;
+
+    /* Light Mode Defaults */
+    /* Electric Blue Theme Defaults */
+    --bg-color: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+    /* Fallback or Dark */
+    --bg-gradient: linear-gradient(135deg, #00F260 0%, #0575E6 100%);
+    /* Bright Electric Blue/Green */
+    --bg-electric: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+
+    /* We will use a strong Electric Blue Gradient for the Light Mode Main Background */
+    --bg-color: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-color: #2F2E41;
+    --border-color: rgba(255, 255, 255, 0.5);
+    --nav-bg: rgba(255, 255, 255, 0.7);
+    --input-bg: #ffffff;
+
+    --font-heading: 'Fredoka', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+
+    --radius-md: 16px;
+    --radius-xl: 50px;
+}
+
+[data-theme="dark"] {
+    /* Dark Mode Overrides */
+    --bg-color: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #ffffff;
+    --border-color: #2a2a40;
+    --nav-bg: rgba(26, 26, 46, 0.8);
+    --input-bg: #1f1f35;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 8px 16px;
+    margin: 0 5px;
+    cursor: pointer;
+    color: var(--text-color);
+    border-radius: var(--radius-xl);
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.theme-toggle {
+    font-size: 1.2rem;
+    padding: 5px 10px;
+}
+
+.user-stats span {
+    margin-left: 10px;
+    background: var(--card-bg);
+    padding: 5px 12px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 0, 128, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 0, 128, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 10px 20px;
+    border-radius: var(--radius-xl);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+/* Home Screen */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    font-family: var(--font-heading);
+    color: var(--primary);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.recent-thumb {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin: 5px;
+    border: 2px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.recent-thumb:hover {
+    transform: scale(1.1);
+    z-index: 5;
+}
+
+.preview-scroller {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 80px;
+    align-items: center;
+}
+
+/* Creation Studio */
+.studio-container {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.studio-container h2 {
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.input-wrapper {
+    position: relative;
+    margin: 20px 0;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+    color: var(--text-color);
+    font-size: 1.1rem;
+    resize: none;
+}
+
+textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+.btn-icon {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.helpers {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.btn-icon-small {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    vertical-align: middle;
+    padding: 0 5px;
+    opacity: 0.7;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.btn-icon-small:hover {
+    transform: scale(1.2) rotate(10deg);
+    opacity: 1;
+}
+
+.btn-magic {
+    background: linear-gradient(45deg, var(--secondary, #00E5FF), var(--purple));
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+}
+
+/* Loading */
+.loader-content {
+    text-align: center;
+    padding: 80px 0;
+}
+
+.progress-bar {
+    width: 300px;
+    height: 10px;
+    background: var(--border-color);
+    border-radius: 10px;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s;
+}
+
+/* Result */
+.result-container {
+    text-align: center;
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--radius-md);
+}
+
+.art-display img {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+    display: flex;
+    justify-content: space-between;
+}
+
+.gallery-item:hover .overlay {
+    transform: translateY(0);
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}

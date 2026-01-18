@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artify 🎨 - Magic AI Art for Kids</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Outfit:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+</head>
+
+<body>
+    <div id="app">
+        <header class="main-header">
+            <div class="logo">Artify <span class="magic-icon">🎨</span></div>
+            <nav>
+                <button id="nav-home" class="nav-btn active">Home</button>
+                <button id="nav-gallery" class="nav-btn">My Gallery</button>
+                <button id="nav-settings" class="nav-btn">Settings ⚙️</button>
+                <button id="btn-theme" class="nav-btn theme-toggle" title="Toggle Dark Mode">🌙</button>
+            </nav>
+            <div class="user-stats">
+                <span class="coin-display">🪙 <span id="coin-count">0</span></span>
+                <span class="level-display">⭐ <span id="user-level">Beginner</span></span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Login/Welcome Screen -->
+            <section id="login-screen" class="screen active">
+                <div class="studio-container">
+                    <h1 class="animate-rainbow">Welcome to Artify! 🎨</h1>
+                    <p>What should we call you?</p>
+                    <div class="input-wrapper">
+                        <input type="text" id="username-input" placeholder="Enter your name..." maxlength="20">
+
+                    </div>
+                    <button id="btn-login" class="btn-primary pulse">Let's Go! 🚀</button>
+                </div>
+            </section>
+
+            <!-- Home Screen -->
+            <section id="home-screen" class="screen hidden">
+                <div class="hero">
+                    <h1 class="animate-rainbow">Welcome, <span id="display-username">Artist</span>! Create Magic! ✨</h1>
+                    <p>Turn your dreams into amazing art with AI</p>
+                    <button id="btn-create-art" class="btn-primary pulse">Start Creating 🖌️</button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card daily-challenge">
+                        <h3>📅 Daily Challenge</h3>
+                        <div id="daily-topic">Loading...</div>
+                        <button class="btn-small">Accept Challenge</button>
+                    </div>
+
+                    <div class="card recent-art">
+                        <h3>🖼️ Recent Fun</h3>
+                        <div id="recent-preview" class="preview-scroller">
+                            <!-- Dynamic Content -->
+                            <div class="empty-state">No art yet! Let's paint?</div>
+                        </div>
+                    </div>
+
+                    <div class="card inspiration">
+                        <h3>💡 Need Ideas?</h3>
+                        <button id="btn-inspire" class="btn-secondary">Surprise Me!</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Creation Studio -->
+            <section id="creation-studio" class="screen hidden">
+                <div class="studio-container">
+                    <button class="btn-back">🔙 Back</button>
+                    <h2>Design Your Masterpiece</h2>
+
+                    <div class="prompt-section">
+                        <label>Name your Masterpiece</label>
+                        <div class="input-wrapper" style="margin-bottom: 10px;">
+                            <input type="text" id="art-title-input" placeholder="e.g., The Flying Cat" maxlength="30"
+                                style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; width: 100%;">
+                        </div>
+
+                        <label>What should we draw?</label>
+                        <div class="input-wrapper">
+                            <textarea id="prompt-input"
+                                placeholder="A sleeping dragon on a cloud of cotton candy..."></textarea>
+                            <button id="btn-voice" class="btn-icon" title="Speak">🎤</button>
+                        </div>
+
+                        <div class="helpers">
+                            <span id="char-count">0/200</span>
+                            <button id="btn-enhance" class="btn-magic">✨ Make it Better!</button>
+                        </div>
+                    </div>
+
+                    <!-- Removed Style, Mood, Color Selectors as per request -->
+
+                    <button id="btn-generate" class="btn-primary btn-large">Create Magic! ✨</button>
+                </div>
+            </section>
+
+            <!-- Generation Process -->
+            <section id="generation-process" class="screen hidden">
+                <div class="loader-content">
+                    <div class="paint-loader">🖌️</div>
+                    <h3 id="loading-msg">Mixing colors...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <button id="btn-cancel" class="btn-text">Cancel</button>
+                </div>
+            </section>
+
+            <!-- Result Screen -->
+            <section id="result-screen" class="screen hidden">
+                <div class="result-container">
+                    <h2>Wow! Look at this! 🎉</h2>
+                    <div class="art-display">
+                        <img id="generated-image" src="" alt="Generated Art">
+                    </div>
+                    <div class="actions">
+                        <button id="btn-save" class="btn-primary">❤️ Save to Gallery</button>
+                        <button id="btn-download" class="btn-secondary">📥 Download</button>
+                        <button id="btn-share" class="btn-secondary">📤 Share</button>
+                    </div>
+                    <button id="btn-retry" class="btn-text">🔄 Try New Idea</button>
+                </div>
+            </section>
+
+            <!-- Gallery Screen -->
+            <section id="gallery-screen" class="screen hidden">
+                <h2>My Art Gallery 🖼️</h2>
+                <div id="gallery-grid" class="gallery-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Settings Screen -->
+            <section id="settings-screen" class="screen hidden">
+                <div class="studio-container">
+                    <h2>Settings ⚙️</h2>
+                    <div class="setting-item" style="text-align: left; margin: 20px 0;">
+                        <label>Artist Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="settings-username" placeholder="Change your name" maxlength="20">
+                        </div>
+                    </div>
+
+
+
+                    <button id="btn-save-settings" class="btn-primary">Save Changes 💾</button>
+                    <button class="btn-back" style="margin-top:20px;">Back to Home</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notifications/Modals -->
+    <div id="notification-area"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
